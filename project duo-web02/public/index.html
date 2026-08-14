@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DashBoard AQI</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@100..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+</head>
+
+<body>
+  <div class="menu-btn">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+
+  <div class="info-btn">
+    <span class="info-icon">?</span>
+  </div>
+
+  <div class="overlay"></div>
+
+  <nav class="side-menu">
+    <a href="./index.html"><span>สถานะคุณภาพอากาศ</span></a>
+    <a href="./control/index.html"><span>การควบคุม</span></a>
+    <a href="./remember/index.html"><span>การเก็บบันทึก</span></a>
+  </nav>
+
+  <nav class="side-info">
+  <span class="close-modal">×</span>
+  
+  <div class="modal-content">
+    <h1>คู่มือการใช้งาน</h1>
+    <h3>
+      1. หน้า Dashboard - แสดงค่าคุณภาพอากาศปัจจุบัน<br>
+      1.1ข้อมูลที่แสดง<br>
+      - PM1, PM2.5, PM10 = ค่าฝุ่นละอองขนาดต่าง ๆ<br>
+      - อุณหภูมิและความชื้น <br>
+      - ค่าก๊าซ (VOC/Gas) = ตรวจวัดก๊าซพิษและสารระเหย
+    </h3>
+    <h3>
+      1.2 การปรับแต่งการแสดงผล<br>
+      เปลี่ยนหน่วยค่าก๊าซ: คลิกปุ่มเลือกหน่วยด้านบนของส่วนแสดงค่าก๊าซ<br>
+      - ดัชนีคุณภาพอากาศ (Index) ยิ่งน้อยยิ่งดี<br>
+      - กิโลโอห์ม (kΩ) ยิ่งมากยิ่งดี<br>
+      ข้อมูลแบบเรียลไทม์: ค่าทุกอย่างจะอัปเดตอัตโนมัติทุก 5 วินาที<br>
+      
+    </h3>
+    </div>
+</nav>
+
+  <div class="container">
+    <h1 class="textH">หน้าต่างสถานะคุณภาพอากาศ</h1>
+    <div class="data-grid">
+      <div class="card temp-card">
+        <h3>อุณหภูมิ (Temperature)</h3>
+        <p class="data-value" id="Temp-value">...กำลังโหลด...</p>
+        <p class="unit">องศาเซลเซียส (°C)</p>
+      </div>
+
+      <div class="card humid-card">
+        <h3>ความชื้น (Humidity)</h3>
+        <p class="data-value" id="Humid-value">...กำลังโหลด...</p>
+        <p class="unit">เปอร์เซ็นต์ (%)</p>
+      </div>
+
+      <div class="card pressure-card">
+        <h3>ความดัน (Pressure)</h3>
+        <p class="data-value" id="Pressure-value">...กำลังโหลด...</p>
+        <p class="unit">เฮกโตปาสคาล (hPa)</p>
+      </div>
+
+      <div class="card Gas-card">
+  <h3>ค่าแก็ส (VOC/Gas)</h3>
+  <p class="data-value" id="Gas-value">...กำลังโหลด...</p> 
+  
+  <select id="cars">
+    <option value="voc">ดัชนีคุณภาพอากาศ (Index)</option>
+    <option value="gas">กิโลโอห์ม (kΩ)</option>
+  </select>
+
+
+        <!-- <p class="unit">kΩ</p> -->
+      </div>
+
+      <div class="card PM1-card">
+        <h3>PM 1</h3>
+        <p class="data-value" id="PM1-value">...กำลังโหลด...</p>
+        <p class="unit">ไมโครกรัมต่อลูกบาศก์เมตร (µg/m³)</p>
+      </div>
+
+      <div class="card PM10-card">
+        <h3>PM 10</h3>
+        <p class="data-value" id="PM10-value">...กำลังโหลด...</p>
+        <p class="unit">ไมโครกรัมต่อลูกบาศก์เมตร (µg/m³)</p>
+      </div>
+
+      <div class="card Main-esp-status">
+        <h3>WIFI</h3>
+        <p class="esp-status" id="esp-status" class="data-value">
+          ...กำลังตรวจสอบ...
+        </p>
+      </div>
+
+      <div class="card PM2-card">
+        <h3>PM 2.5</h3>
+        <p class="data-value" id="PM2dot5-value">...กำลังโหลด...</p>
+        <p class="unit">ไมโครกรัมต่อลูกบาศก์เมตร (µg/m³)</p>
+      </div>
+
+      <div class="card perfume-card">
+        <h3>ระดับน้ำหอม</h3>
+
+        <div class="liquid-container">
+          <div class="liquid-circle">
+            <div class="liquid-wave" id="Perfume-wave"></div>
+          </div>
+          <div class="liquid-text" id="Perfume-value">0%</div>
+        </div>
+
+        <p class="perfume-alert" id="Perfume-alert">กำลังตรวจสอบ</p>
+      </div>
+    </div>
+
+    <div class="aqi-container">
+      <div class="aqi-bar" id="aqi-bar"></div>
+      <div id="aqi-label">--</div>
+      <div id="aqi-arrow">▼</div>
+      <div id="aqi-text">AQI: --</div>
+    </div>
+  </div>
+
+  <!-- โหลด script หลังสุด -->
+  <script src="./script.js" defer></script>
+</body>
+
+</html>

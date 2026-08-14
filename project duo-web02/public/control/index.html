@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DashBoard AQI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+  </head>
+  <body>
+    <!-- ปุ่ม Hamburger -->
+    <div class="menu-btn">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+
+    <div class="info-btn">
+      <span class="info-icon">?</span>
+    </div>
+
+    <div class="overlay"></div>
+    <nav class="side-menu">
+      <a href="../index.html"><span>สถานะคุณภาพอากาศ</span></a>
+      <a href="./index.html"><span>การควบคุม</span></a>
+      <a href="../remember/index.html"><span>การเก็บบันทึก</span></a>
+    </nav>
+
+    <nav class="side-info">
+      <span class="close-modal">×</span>
+
+      <div class="modal-content">
+        <h1>คู่มือการใช้งาน ควบคุมระบบพัดลม</h1>
+        <h3>
+          1. การควบคุมพื้นฐาน<br />
+          1.1 เปิด/ปิดพัดลม: คลิกที่ปุ่ม "เปิด/ปิด" เพื่อควบคุมการทำงาน<br />
+          1.2 ปรับความเร็ว: ใช้สไลเดอร์เลือกความเร็วได้ 4 ระดับ<br />
+           ระดับ 1: ความเร็วต่ำสุด<br />
+           ระดับ 4: ความเร็วสูงสุด<br />
+        </h3>
+        <h3>
+          2. โหมดการทำงานอัตโนมัติ<br />
+          เปิดโหมดออโต้: เปิดสวิตช์ "โหมดออโต้<br />
+          - ระบบจะตรวจสอบค่า PM2.5 อัตโนมัติ<br />
+          - หากค่าเกินมาตรฐานจะเปิดพัดลมทันที<br />
+          ข้อจำกัดในโหมดออโต้<br />
+          - ไม่สามารถปรับความเร็วพัดลมได้<br />
+          - หากต้องการปรับความเร็วต้องปิดโหมดออโต้ก่อน<br />
+        </h3>
+      </div>
+    </nav>
+
+    <div class="fan-container">
+      <div class="fan" id="fan">
+        <div class="blade"></div>
+        <div class="blade"></div>
+        <div class="blade"></div>
+      </div>
+    </div>
+    <div class="controls">
+      <div id="esp-status" class="esp-status offline">● กำลังตรวจสอบ...</div>
+      <button id="toggleBtn">เปิด/ปิด</button>
+      <div class="controls">
+        <!-- Speed Slider -->
+        <label>
+          ความเร็ว:
+          <input
+            type="range"
+            id="speedSlider"
+            min="1"
+            max="4"
+            step="1"
+            value="4"
+          />
+        </label>
+        <!-- Mode Switch -->
+        <div class="switch-label">
+          <span>Mode:</span>
+          <label class="switch">
+            <input type="checkbox" id="modeSwitch" />
+            <span class="slider-switch"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <script src="./script.js"></script>
+  </body>
+</html>

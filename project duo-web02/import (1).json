@@ -1,0 +1,19 @@
+{
+  "parking": {
+    "temp": {
+      "value": "100"
+    },
+    "humid": {
+      "value": "200"
+    },
+    "pressure": {
+      "value": "300"
+    },
+    "Gas": {
+      "value": "300"
+    },
+    "PM2dot5": {
+      "value": "300"
+    }
+  }
+}

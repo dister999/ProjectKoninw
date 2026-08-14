@@ -1,0 +1,544 @@
+/* --- General --- */
+body {
+  font-family: "Noto Sans Thai", sans-serif;
+  background-color: #202020;
+  color: #1f2937;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  text-align: center;
+}
+
+/* Hamburger */
+.menu-btn {
+  width: 35px;
+  height: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  cursor: pointer;
+  z-index: 2000;
+}
+
+.menu-btn div {
+  width: 100%;
+  height: 4px;
+  background: #38bdf8;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+.menu-btn.active div:nth-child(1) {
+  transform: translateY(12px) rotate(45deg);
+}
+
+.menu-btn.active div:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-btn.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.menu-btn.active div:nth-child(3) {
+  transform: translateY(-12px) rotate(-45deg);
+}
+
+.info-btn {
+  display: inline-block;
+  width: 35px;
+  height: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: fixed;
+  top: 70px;
+  right: 19px;
+  cursor: pointer;
+  z-index: 2000;
+}
+
+.info-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: #38bdf8; /* สีน้ำเงิน */
+  color: white;
+  border-radius: 50%; /* ทำให้เป็นวงกลม */
+  font-family: serif; /* ให้ตัว i มีหัว */
+  font-weight: bold;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.info-icon:hover {
+  background-color: #2f84a8; /* เปลี่ยนสีเมื่อเอาเมาส์วาง */
+}
+
+.info-btn div {
+  width: 100%;
+  height: 4px;
+  background: #38bdf8;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+.info-btn.active {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none; /* คำสั่งนี้จะทำให้เมาส์ "ทะลุ" ปุ่มไปเลย เหมือนไม่มีปุ่มอยู่ตรงนั้น */
+}
+
+.unclickable {
+  pointer-events: none; /* หัวใจสำคัญ: ทำให้กดไม่ติด */
+}
+
+/* Overlay */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: #00000050;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+  z-index: 1000;
+}
+
+.overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Side Menu */
+.side-menu {
+  position: fixed;
+  top: 0;
+  right: -260px;
+  width: 260px;
+  height: 100%;
+  background: #202020;
+  padding-top: 60px;
+  display: flex;
+  flex-direction: column;
+  transition: right 0.35s ease;
+  z-index: 1001;
+  border-left: 3px solid #38bdf8;
+  /* สีสัน */
+}
+
+.side-menu.open {
+  right: 0;
+}
+
+.side-menu a {
+  color: #ffffff;
+  padding: 12px 20px;
+  text-decoration: none;
+  font-size: 16px;
+  border-bottom: 1px solid #e5e7eb41;
+}
+
+.side-menu a:hover {
+  color: #000000;
+  background: #b4e1ff;
+}
+
+/* =========================================
+   หน้าต่าง Pop-up (Modal) - แก้ไขใหม่
+========================================= */
+.side-info {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  /* จัดให้อยู่กึ่งกลางพอดี */
+  transform: translate(-50%, -50%) scale(0.9);
+  
+  width: 90%;
+  max-width: max-content; /* ความกว้างสูงสุด */
+  max-height: max-content; /* ความสูงสูงสุด 80% ของจอ */
+  
+  background: #ffffff; /* พื้นหลังสีขาว */
+  padding: 25px;
+  border-radius: 12px; /* มุมโค้ง */
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2); /* เงาให้ดูมีมิติ */
+  z-index: 2001; /* อยู่เหนือ Overlay */
+  
+  /* ซ่อนไว้ก่อน */
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease-in-out;
+  
+  overflow-y: auto; /* ถ้าข้อความยาวให้เลื่อนได้ */
+  /* ลบ border-left สีฟ้าเดิมออก */
+}
+
+/* สถานะเปิด (Open State) */
+.side-info.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1); /* ขยายขนาดขึ้นเล็กน้อยตอนเปิด */
+}
+
+/* ปุ่มปิดกากบาท (×) */
+.close-modal {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 30px;
+  font-weight: bold;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: 0.2s;
+  line-height: 1;
+}
+
+.close-modal:hover {
+  color: #dc2626; /* เปลี่ยนเป็นสีแดงเมื่อเอาเมาส์วาง */
+}
+
+/* ปรับสีตัวอักษรข้างในให้เป็นสีเข้ม (เพราะพื้นหลังขาวแล้ว) */
+.side-info h1 {
+  color: #1f2937;
+  padding: 0;
+  margin-top: 10px;
+  margin-bottom: 20px;
+  font-size: 24px;
+  text-align: center;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 10px;
+}
+
+.side-info h3 {
+  color: #475569;
+  padding: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.6;
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+/* ปรับ Scrollbar ให้น่ามอง (สำหรับ Chrome/Safari) */
+.side-info::-webkit-scrollbar {
+    width: 8px;
+}
+.side-info::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+.side-info::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 10px;
+}
+.side-info::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* สไตล์ Dropdown แบบ Minimal */
+#cars {
+  border: none;                   /* ลบเส้นขอบทั้งหมด */
+  border-left: 3px solid #38bdf8; /* ใส่แค่เส้นซ้ายสีฟ้า */
+  
+  /* จัดตัวอักษรและระยะ */
+  padding: 0 10px;
+  color: #64748b;                 /* สีเทาเข้ม */
+  font-family: inherit;           /* ใช้ฟอนต์เดียวกับเว็บ */
+  outline: none;                  /* ลบกรอบเวลาคลิก */
+  cursor: pointer;
+}
+/* เมื่อคลิกเลือก (Focus) */
+#cars:focus {
+  background-color: #e0f2fe; /* พื้นหลังสีฟ้าอ่อน */
+}
+
+
+/* ESP32 Status */
+.esp-status {
+  font-size: 2.5em;
+  font-weight: 600;
+  margin: 10px 0;
+  border-color: #ef4444;
+  color: #dc2626;
+}
+
+.esp-status.online {
+  font-size: 2.5em;
+  font-weight: 600;
+  margin: 10px 0;
+  border-color: #22c55e;
+  color: #16a34a;
+}
+
+.esp-status.offline {
+  font-size: 2.5em;
+  font-weight: 600;
+  margin: 10px 0;
+  border-color: #ef4444;
+  color: #dc2626;
+}
+
+/* --- Title --- */
+.textH {
+  display: inline-block;
+  font-weight: bold;
+  font-size: 46px;
+  color: #ffffff;
+  margin-top: 30px;
+  padding-bottom: 4px;
+  text-align: center;
+  text-shadow: 3px 0px #38bdf8;
+}
+
+/* Container */
+.container {
+  width: 95%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+}
+
+/* Data Grid */
+.data-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+/* Card (default) */
+.card {
+  background-color: #ffffff;
+  border-radius: 18px;
+  padding: 22px 14px;
+  border: 2px solid #cbd5f5;
+  /* pastel */
+  box-shadow: 0 6px 14px #00000012;
+}
+
+/* Card color by type */
+.Main-esp-status {
+  border-color: #fffb00;
+  /* ฟ้า */
+}
+
+.PM2-card {
+  border-color: #38bdf8;
+  /* ฟ้า */
+}
+
+.PM1-card {
+  border-color: #22c55e;
+  /* เขียว */
+}
+
+.PM10-card {
+  border-color: #f59e0b;
+  /* ส้ม */
+}
+
+.Gas-card {
+  border-color: #a855f7;
+  /* ม่วงอ่อน */
+}
+
+.card h3 {
+  margin-top: 0;
+  color: #475569;
+  font-size: 1.3em;
+}
+
+.data-value {
+  color: #020617;
+  font-size: 3em;
+  font-weight: 600;
+  margin: 10px 0;
+}
+
+.unit {
+  color: #64748b;
+  font-size: 0.95em;
+}
+
+/* ---------- AQI (คงเดิม ไม่แก้) ---------- */
+.aqi-container {
+  width: 100%;
+  margin: 40px auto 20px auto;
+  position: relative;
+  text-align: center;
+}
+
+.aqi-bar {
+  width: 100%;
+  height: 25px;
+  border: 2px solid #ffffff7c;
+  border-radius: 8px;
+  background: linear-gradient(
+    to right,
+    #00d4ff 0%,
+    #00ff3c 10%,
+    #fff56d 20%,
+    #ffa447 30%,
+    #ff3a3a 50%,
+    #a100c2 90%
+  );
+  position: relative;
+}
+
+#aqi-arrow {
+  font-size: 20px;
+  position: absolute;
+  bottom: 100%;
+  -webkit-text-stroke: 0.4px #ffffff;
+  margin-bottom: 15px;
+  transition: left 0.5s ease, color 0.3s ease;
+}
+
+#aqi-label {
+  position: absolute;
+  bottom: 100%;
+  -webkit-text-stroke: 0.2px #ffffff;
+  margin-bottom: 5px;
+  font-size: 16px;
+  font-weight: bold;
+  transition: left 0.5s ease, color 0.3s ease;
+}
+
+#aqi-text {
+  color: #ffffff;
+  font-size: 16px;
+  margin-top: 15px;
+}
+
+/* ---------------- Perfume Level ---------------- */
+
+.perfume-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* สีขอบเดิมของคุณ */
+  border-color: #ec4899;
+}
+
+/* คอนเทนเนอร์วงกลม */
+.liquid-container {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 15px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ตัววงกลมหลัก */
+.liquid-circle {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 4px solid #000000; /* สีขอบวงกลม (ชมพูตามธีม) */
+  background: #ffffff;
+  overflow: hidden; /* บังส่วนที่เกินวงกลม */
+  position: relative;
+  z-index: 1;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* ตัวคลื่นน้ำ (Wave) */
+.liquid-wave {
+  position: absolute;
+  top: 100%; /* เริ่มต้นที่ 100% (ว่างเปล่า) จะถูกแก้ด้วย JS */
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(to bottom, #38bdf8, #0ea5e9); /* สีน้ำฟ้า */
+  border-radius: 40%; /* ทำให้เป็นทรงรีๆ เพื่อเวลาหมุนจะเป็นคลื่น */
+  animation: rotate-wave 6s linear infinite; /* สั่งให้หมุนตลอดเวลา */
+  transition: top 0.5s ease; /* เอฟเฟกต์ตอนระดับน้ำขึ้นลง */
+}
+
+.alert-normal {
+  color: #16a34a;
+}
+
+.alert-low {
+  color: #f59e0b;
+}
+
+.alert-empty {
+  color: #dc2626;
+  animation: blink 1s infinite;
+}
+
+/* กระพริบ */
+@keyframes blink {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* Animation การหมุนของน้ำ */
+@keyframes rotate-wave {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* ตัวหนังสือเปอร์เซ็นต์ตรงกลาง */
+.liquid-text {
+  position: absolute;
+  z-index: 2; /* อยู่เหนือน้ำ */
+  font-size: 1.8em;
+  font-weight: bold;
+  color: #333;
+  text-shadow: 0px 0px 5px rgba(255, 255, 255, 0.8);
+}
+
+/* สถานะ Alert */
+.perfume-alert {
+  font-size: 1em;
+  font-weight: 600;
+  margin-top: 5px;
+}
+.alert-normal {
+  color: #16a34a;
+}
+.alert-low {
+  color: #dc2626;;
+}
+
+
+/* --- Mobile --- */
+@media (max-width: 600px) {
+  .textH {
+    font-size: 28px;
+    margin-top: 60px;
+  }
+
+  .data-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .card {
+    padding: 16px 12px;
+    border-radius: 16px;
+  }
+
+  .data-value {
+    font-size: 2.1em;
+  }
+}

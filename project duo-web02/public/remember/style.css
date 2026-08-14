@@ -1,0 +1,452 @@
+/* ================== General ================== */
+body {
+  margin: 0;
+  font-family: "Noto Sans Thai", sans-serif;
+  background-color: #202020;
+  color: #1f2937;
+  text-align: center;
+}
+/* Hamburger */
+.menu-btn {
+  width: 35px;
+  height: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  cursor: pointer;
+  z-index: 2000;
+}
+
+.menu-btn div {
+  width: 100%;
+  height: 4px;
+  background: #38bdf8;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+.menu-btn.active div:nth-child(1) {
+  transform: translateY(12px) rotate(45deg);
+}
+
+.menu-btn.active div:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-btn.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.menu-btn.active div:nth-child(3) {
+  transform: translateY(-12px) rotate(-45deg);
+}
+
+.info-btn {
+  display: inline-block;
+  width: 35px;
+  height: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: fixed;
+  top: 70px;
+  right: 19px;
+  cursor: pointer;
+  z-index: 2000;
+}
+
+.info-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: #38bdf8; /* สีน้ำเงิน */
+  color: white;
+  border-radius: 50%; /* ทำให้เป็นวงกลม */
+  font-family: serif; /* ให้ตัว i มีหัว */
+  font-weight: bold;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.info-icon:hover {
+  background-color: #2f84a8; /* เปลี่ยนสีเมื่อเอาเมาส์วาง */
+}
+
+.info-btn div {
+  width: 100%;
+  height: 4px;
+  background: #38bdf8;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+.info-btn.active {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none; /* คำสั่งนี้จะทำให้เมาส์ "ทะลุ" ปุ่มไปเลย เหมือนไม่มีปุ่มอยู่ตรงนั้น */
+}
+
+.unclickable {
+  pointer-events: none; /* หัวใจสำคัญ: ทำให้กดไม่ติด */
+}
+
+/* Overlay */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: #00000050;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+  z-index: 1000;
+}
+
+.overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Side Menu */
+.side-menu {
+  position: fixed;
+  top: 0;
+  right: -260px;
+  width: 260px;
+  height: 100%;
+  background: #202020;
+  padding-top: 60px;
+  display: flex;
+  flex-direction: column;
+  transition: right 0.35s ease;
+  z-index: 1001;
+  border-left: 3px solid #38bdf8;
+  /* สีสัน */
+}
+
+.side-menu.open {
+  right: 0;
+}
+
+.side-menu a {
+  color: #ffffff;
+  padding: 12px 20px;
+  text-decoration: none;
+  font-size: 16px;
+  border-bottom: 1px solid #e5e7eb41;
+}
+
+.side-menu a:hover {
+  color: #000000;
+  background: #b4e1ff;
+}
+
+/* =========================================
+   หน้าต่าง Pop-up (Modal) - แก้ไขใหม่
+========================================= */
+.side-info {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  /* จัดให้อยู่กึ่งกลางพอดี */
+  transform: translate(-50%, -50%) scale(0.9);
+  
+  width: 90%;
+  max-width: max-content; /* ความกว้างสูงสุด */
+  max-height: max-content; /* ความสูงสูงสุด 80% ของจอ */
+  
+  background: #ffffff; /* พื้นหลังสีขาว */
+  padding: 25px;
+  border-radius: 12px; /* มุมโค้ง */
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2); /* เงาให้ดูมีมิติ */
+  z-index: 2001; /* อยู่เหนือ Overlay */
+  
+  /* ซ่อนไว้ก่อน */
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease-in-out;
+  
+  overflow-y: auto; /* ถ้าข้อความยาวให้เลื่อนได้ */
+  /* ลบ border-left สีฟ้าเดิมออก */
+}
+
+/* สถานะเปิด (Open State) */
+.side-info.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1); /* ขยายขนาดขึ้นเล็กน้อยตอนเปิด */
+}
+
+/* ปุ่มปิดกากบาท (×) */
+.close-modal {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 30px;
+  font-weight: bold;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: 0.2s;
+  line-height: 1;
+}
+
+.close-modal:hover {
+  color: #dc2626; /* เปลี่ยนเป็นสีแดงเมื่อเอาเมาส์วาง */
+}
+
+/* ปรับสีตัวอักษรข้างในให้เป็นสีเข้ม (เพราะพื้นหลังขาวแล้ว) */
+.side-info h1 {
+  color: #1f2937;
+  padding: 0;
+  margin-top: 10px;
+  margin-bottom: 20px;
+  font-size: 24px;
+  text-align: center;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 10px;
+}
+
+.side-info h3 {
+  color: #475569;
+  padding: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.6;
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+/* ปรับ Scrollbar ให้น่ามอง (สำหรับ Chrome/Safari) */
+.side-info::-webkit-scrollbar {
+    width: 8px;
+}
+.side-info::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+.side-info::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 10px;
+}
+.side-info::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+@media (max-width: 480px) {
+  .side-info {
+    width: 95%;
+    max-height: 90vh;
+    padding: 16px;
+  }
+
+  .side-info h1 {
+    font-size: 20px;
+  }
+
+  .side-info h3 {
+    font-size: 14px;
+  }
+}
+
+/* ================== Title ================== */
+.title {
+  margin-top: 50px;
+  font-size: 46px;
+  font-weight: bold;
+  color: #ffffff;
+  display: inline-block;
+  padding-bottom: 4px;
+  text-shadow: 3px 0px #38bdf8;
+}
+
+/* ================== ESP Status ================== */
+.esp-status {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: #ffffff;
+  border: 2px solid #38bdf8;
+  box-shadow: 0 2px 6px #00000018;
+  z-index: 2000;
+}
+.esp-status.online {
+  border-color: #22c55e;
+  color: #16a34a;
+}
+.esp-status.offline {
+  border-color: #ef4444;
+  color: #dc2626;
+}
+
+/* ================== Table Container ================== */
+.table-container {
+  margin: 30px auto;
+  width: 95%;
+  max-width: 900px;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 18px;
+  border: 2px solid #cbd5f5; 
+  box-shadow: 0 6px 14px #00000012;
+}
+
+/* ================== Table ================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #1f2937;
+}
+
+/* Header */
+th {
+  background: #f1f5f9;
+  padding: 12px;
+  font-size: 15px;
+  color: #334155;
+  border-bottom: 2px solid #38bdf8;
+}
+
+/* Cell */
+td {
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* Today Row */
+tr.today {
+  background: #e0f2fe;
+  color: #0369a1;
+  font-weight: bold;
+}
+
+/* Normal Row */
+tr {
+  background: #ffffff;
+}
+
+/* ================== Chart Controls ================== */
+.chart-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.label {
+    font-weight: bold;
+    color: #334155;
+    font-size: 14px;
+}
+
+.date-input {
+    padding: 6px 10px;
+    border: 1px solid #cbd5f5;
+    border-radius: 6px;
+    font-family: "Noto Sans Thai", sans-serif;
+    color: #334155;
+    background: #fff;
+    outline: none;
+}
+
+.date-input:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 2px #e0f2fe;
+}
+
+.chart-btn {
+    padding: 6px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: "Noto Sans Thai", sans-serif;
+    border: none;
+    transition: 0.2s;
+    color: white;
+    font-size: 14px;
+}
+
+.search-btn { background-color: #38bdf8; }
+.search-btn:hover { background-color: #0ea5e9; }
+
+.reset-btn { background-color: #94a3b8; }
+.reset-btn:hover { background-color: #64748b; }
+
+/* ================== Chart Wrapper (New) ================== */
+/* แก้ไขจุดที่ 2: เพิ่ม CSS สำหรับกล่องกราฟ */
+.chart-wrapper {
+  position: relative;
+  width: 100%;
+  height: 400px; /* ความสูงมาตรฐานบน PC */
+}
+
+/* ================== Responsive ================== */
+@media (max-width: 600px) {
+    .title {
+        font-size: 24px;
+        margin-top: 70px;
+        padding: 0 10px;
+        line-height: 1.4;
+    }
+
+    .esp-status {
+        top: 10px;
+        left: 10px;
+        font-size: 11px;
+        padding: 4px 10px;
+    }
+
+    .table-container {
+        width: 90%;
+        margin: 20px auto;
+        padding: 15px 10px;
+        overflow-x: auto;      
+        display: block; 
+    }
+
+    /* ปรับความสูงกราฟบนมือถือ */
+    .chart-wrapper {
+        height: 300px; 
+    }
+
+    table { min-width: 600px; }
+    th, td { padding: 8px 4px; font-size: 12px; }
+
+    .chart-controls {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .label {
+        text-align: left;
+        font-size: 13px;
+        margin-bottom: -5px;
+    }
+
+    .date-input {
+        width: 100%;
+        box-sizing: border-box;
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    .chart-btn {
+        width: 100%;
+        margin-top: 5px;
+        padding: 10px;
+    }
+}

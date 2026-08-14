@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ค่าเฉลี่ยรายวัน</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./style.css" />
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+
+  <body>
+    <div class="menu-btn">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+
+    <div class="info-btn">
+      <span class="info-icon">?</span>
+    </div>
+
+    <div class="overlay"></div>
+
+    <nav class="side-menu">
+      <a href="../index.html"><span>สถานะคุณภาพอากาศ</span></a>
+      <a href="../control/index.html"><span>การควบคุม</span></a>
+      <a href="./index.html"><span>การเก็บบันทึก</span></a>
+    </nav>
+
+    <nav class="side-info">
+      <span class="close-modal">×</span>
+
+      <div class="modal-content">
+        <h1>คู่มือการใช้งาน การดูประวัติและสถิติ</h1>
+        <h3>
+          1. การเลือกช่วงเวลา เลือกวันที่เริ่มต้น <br />
+          1.1 คลิกเลือกวันที่ที่ต้องการเริ่มดูข้อมูล<br />
+          1.2 คลิกเลือกวันที่ที่ต้องการสิ้นสุด<br />
+          1.3 คลิก "แสดงผล" - เพื่อแสดงข้อมูลตามช่วงวันที่เลือก<br />
+        </h3>
+        <h3>
+          2. รีเซ็ตการแสดงผล <br />
+          คลิกปุ่ม "รีเซ็ต" เพื่อ<br />
+          - คืนค่าเป็นค่าเริ่มต้น<br />
+          - แสดงค่าเฉลี่ย 30 วันล่าสุดแทน<br />
+        </h3>
+        <h3>
+          3. การเลือกข้อมูลในกราฟ <br />
+          - เลือก/ยกเลิกแสดงข้อมูล<br />
+          3.1 คลิกที่สี่เหลี่ยมสีในส่วน หัวของกราฟ (คำอธิบายสัญลักษณ์)<br />
+          3.2 สามารถเลือกดูเฉพาะค่าที่ต้องการ เช่น PM2.5 หรือ Gas เท่านั้น<br />
+          3.3 คลิกอีกครั้งเพื่อแสดงข้อมูลนั้นอีกครั้ง<br />
+        </h3>
+        <h3>
+          4. ตารางสรุปข้อมูล <br />
+          - แสดงค่าเฉลี่ยของแต่ละวันในช่วงเวลาที่เลือก<br />
+          - เรียงลำดับจากวันที่เก่าสุดไปหาล่าสุด<br />
+          - สามารถกดหัวคอลัมน์เพื่อเรียงลำดับข้อมูลได้<br />
+        </h3>
+      </div>
+    </nav>
+
+    <div id="esp-status" class="esp-status offline">● กำลังตรวจสอบ...</div>
+
+    <h1 class="title">ค่าเฉลี่ยคุณภาพอากาศรายวัน</h1>
+
+    <div class="table-container" style="margin-bottom: 20px">
+      <div class="chart-controls">
+        <span class="label">ช่วงวันที่:</span>
+        <input type="date" id="start-date" class="date-input" />
+        <span class="label">ถึง</span>
+        <input type="date" id="end-date" class="date-input" />
+        <button class="chart-btn search-btn" onclick="filterByDateRange()">
+          แสดงผล
+        </button>
+        <button class="chart-btn reset-btn" onclick="resetGraph()">
+          รีเซ็ต
+        </button>
+      </div>
+
+      <div class="chart-wrapper">
+        <canvas id="dailyChart"></canvas>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>วันที่</th>
+            <th>PM1</th>
+            <th>PM2.5</th>
+            <th>PM10</th>
+            <th>VOC</th>
+            <th>Humid</th>
+            <th>Pressure</th>
+            <th>Temp</th>
+          </tr>
+        </thead>
+        <tbody id="pm-body"></tbody>
+      </table>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
